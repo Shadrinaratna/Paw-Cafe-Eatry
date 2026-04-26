@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paw Cafe Eatry</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <button class='topbtn' onclick='document.body.classList.toggle("dark")'>🌙 Mode</button>
+        <div class='paw'>🐾</div>
+        <h1>Paw Cafe Eatry</h1>
+        <div>Premium Coffee • Calm Experience • Sweet Dessert</div>
+    </header>
+
+    <div class='hero'>
+        <div class='hero-content'>
+            <a href="#menu" class="hero-btn">Lihat Menu ↓</a>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="about-content">
+            <h2>Tentang Kami 🐾</h2>
+            <p>Paw Cafe Eatry adalah kafe premium yang menggabungkan kualitas kopi terbaik dengan suasana nyaman. Kami berkomitmen untuk memberikan pengalaman menikmati kopi yang tak terlupakan.</p>
+            <div class="about-features">
+                <div class="feature">
+                    <span class="feature-icon">☕</span>
+                    <h4>Kopi Premium</h4>
+                    <p>Biji kopi pilihan terbaik</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🍰</span>
+                    <h4>Dessert Lezat</h4>
+                    <p>Diproduksi segar setiap hari</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🌿</span>
+                    <h4>Suasana Nyaman</h4>
+                    <p>Tempat sempurna untuk bersantai</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class='controls'>
+        <div class='tabs'>
+            <button class='tab active' onclick='filterMenu("all", this)'>🍽️ Semua</button>
+            <button class='tab' onclick='filterMenu("coffee", this)'>☕ Kopi</button>
+            <button class='tab' onclick='filterMenu("dessert", this)'>🍰 Dessert</button>
+            <button class='tab' onclick='filterMenu("food", this)'>🍛 Makanan</button>
+        </div>
+        <div class='search-box'>
+            <input type='text' id='search' placeholder='🔍 Cari menu...' oninput='searchMenu()'>
+        </div>
+    </div>
+
+    <div class='wrap'>
+        <section id="menu">
+            <h2 class="section-title">🍽️ Menu Kami</h2>
+            <div id='catalog' class='grid'></div>
+        </section>
+
+        <aside class='cart'>
+            <h3>🛒 Keranjang Belanja</h3>
+            <div id='items' class='muted'>Belum ada item.</div>
+            <hr>
+            <div class='line'><span>Subtotal</span><span id='sub'>Rp0</span></div>
+            <div class='line'><span>Pajak 10%</span><span id='tax'>Rp0</span></div>
+            <div class='line'><strong>Total</strong><strong id='tot'>Rp0</strong></div>
+            <button style='width:100%; margin-top:10px; background:var(--pri)' onclick='openPay()'>💳 Checkout</button>
+        </aside>
+    </div>
+
+    <div class='modal' id='pay'>
+        <div class='modalbox'>
+            <h3>Pembayaran</h3>
+            <button style='width:100%; margin:10px 0; padding:14px; font-size:16px; font-weight:600;' onclick="paid('💵 Cash (Tunai)')">💵 Cash (Tunai)</button>
+            <button style='width:100%; margin:10px 0; padding:14px; font-size:16px; font-weight:600;' onclick='showQRIS()'>📱 QRIS / E-Wallet</button>
+            <div id='qrcode'></div>
+            <button style='width:100%; margin-top:8px' onclick='closePay()'>Tutup</button>
+        </div>
+    </div>
+
+    <div class='receipt' id='rc'>
+        <div class='paper'>
+            <div id='struk'></div>
+            <button onclick='window.print()'>🖨️ Cetak Struk</button> 
+            <button onclick='closeRc()'>Tutup</button>
+        </div>
+    </div>
+
+    <a href='https://wa.me/6281952921388' class='wa-float' target='_blank'>💬</a>
+
+    <div id='toast' class='toast'>Item added to cart!</div>
+
+    <!-- Testimoni Section -->
+    <section class="testimonial-section">
+        <h2 class="section-title">💬 Testimoni Pelanggan</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Kopi在这里 terbaik! Suasana sangat nyaman untuk bekerja."</p>
+                <div class="testimonial-author">- Ahmad, Freelancer</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Dessert-nya mantap! особенно Tiramisu sangat lezat."</p>
+                <div class="testimonial-author">- Siti, Mahasiswa</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p>"Tempat yang sempurna untuk kumpul dengan teman."</p>
+                <div class="testimonial-author">- Budi, Pengusaha</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class='foot'>
+            <div>
+                <strong>© 2026 Paw Cafe Eatry - Premium Coffee</strong>
+            </div>
+            <div>
+                <strong>Kontak Kami</strong>
+                <div class='muted'>
+                    📍 Jl. Sudirman No.88, Jakarta Pusat<br>
+                    📞 0819-5292-1388<br>
+                    ✉️ hello@pawcafe.eatry.com
+                </div>
+            </div>
+            <div>
+                <strong>Jam Operasional</strong>
+                <div class='muted'>Senin - Minggu: 08:00 - 23:00 WIB</div>
+            </div>
+            <div>
+                <strong>Follow Us</strong>
+                <div class='muted'>
+                    📸 @pawcafe_eatry<br>
+                    🐦 @pawcafe_eatry
+                </div>
+            </div>
+        </div>
+        <div class='dev'>Developed by: Ratnaduhita Shadrina Khairuna Ahmad</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
